@@ -18,7 +18,7 @@ const menu = [
 
 console.log(menu.length)//mostrar productos disponibles
 
-let buscaProductosDisponibles = menu.find(menu => menu.disponibilidad >= 500);
+let buscaProductosDisponibles = menu.filter(menu => menu.disponibilidad < 10);
 console.log(buscaProductosDisponibles)  //encontrar un producto utitlizando find
 
 let guardarPedidos = [];
@@ -28,10 +28,11 @@ let calculoPedido = 0;
 let disponibilidad = false;
 
 do {
-    const pedido = prompt(menu.map(menu => `Menu: ${menu.nombre} precio disponible ${menu.precios} disponibilidad de producto ${menu.disponibilidad}`))
+    const pedido = prompt(menu.map(producto =>`${producto.nombre} - precio ${producto.precios} - disponibilidad ${producto.disponibilidad}
+        `).join("\n"))
 
     switch (pedido) {
-        case "pizzas":
+        case "pizza":
             alert(`Elegiste pizza`)
             const producto = menu.find(menu => menu.nombre == "pizza")
             if (producto) {
@@ -121,7 +122,7 @@ if (guardarPedidos.length !== 0) {
 
     let totalGlobal = guardarPedidos.map(p => p.calculo)
     .reduce((ant, dep) => ant + dep, 0); //investigar que hace el reduce
-    let garantia = totalGlobal => 5000 ? totalGlobal * 0.10 : 0
+    let garantia = totalGlobal >= 5000 ? totalGlobal * 0.10 : 0
     let total = totalGlobal - garantia;
 
     alert(`Su total es: ${total}`)
