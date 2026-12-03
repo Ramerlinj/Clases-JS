@@ -1,7 +1,7 @@
 const jugador = {
 
     Nombre: "superwomen",
-    ataque: 10,
+    ataque: 30,
     defensa: 20,
     vida: 100,
     vidaMaxima: 100
@@ -9,7 +9,7 @@ const jugador = {
 
 const enemigo = {
     Nombre: "superman",
-    ataque: 10,
+    ataque: 30,
     defensa: 20,
     vida: 100,
     vidaMaxima: 100,
@@ -73,7 +73,8 @@ while(jugador.vida > 0 && enemigo.vida > 0){
 
 }
 alert(`End of game`)
-if(enemigo > 0){
+
+if(enemigo.vida > 0){
     alert(`gano ${enemigo.Nombre}`)
 }else{
     alert(`gano ${jugador.Nombre} y derroto a ${enemigo.Nombre}`)
